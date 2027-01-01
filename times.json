@@ -1,5 +1,31 @@
 [
   {
+    "id": 1,
+    "iq": [
+      400,
+      765,
+      930,
+      null,
+      1140
+    ],
+    "adh": [],
+    "starts": [],
+    "fr": [
+      765,
+      825,
+      870
+    ],
+    "frEnd": "2027-01-01",
+    "kind": "Jummah",
+    "note": "",
+    "from": "2026-12-31",
+    "end": "2026-12-31",
+    "checked": "2026-12-31",
+    "status": "Published",
+    "automatic": true,
+    "at": 1798765270281
+  },
+  {
     "id": 2,
     "iq": [
       435,
@@ -23,7 +49,7 @@
     "checked": "2026-12-31",
     "status": "Published",
     "automatic": true,
-    "at": 1798765186058
+    "at": 1798765269403
   },
   {
     "id": 3,
@@ -61,7 +87,7 @@
     "checked": "2026-12-31",
     "status": "Published",
     "automatic": true,
-    "at": 1798765189103
+    "at": 1798765272242
   },
   {
     "id": 4,
@@ -93,7 +119,38 @@
     "checked": "2026-12-31",
     "status": "Published",
     "automatic": true,
-    "at": 1798765199288
+    "at": 1798765276790
+  },
+  {
+    "id": 5,
+    "iq": [
+      405,
+      780,
+      930,
+      1012,
+      1110
+    ],
+    "adh": [
+      390,
+      765,
+      915,
+      1009,
+      1095
+    ],
+    "starts": [],
+    "fr": [
+      780,
+      840
+    ],
+    "frEnd": "2027-01-01",
+    "kind": "Jummah",
+    "note": "",
+    "from": "2026-12-31",
+    "end": "2026-12-31",
+    "checked": "2026-12-31",
+    "status": "Published",
+    "automatic": true,
+    "at": 1798765284475
   },
   {
     "id": 7,
@@ -103,7 +160,7 @@
       840
     ],
     "frEnd": "2027-01-01",
-    "at": 1798765197109
+    "at": 1798765278736
   },
   {
     "id": 8,
@@ -131,7 +188,7 @@
     "checked": "2026-12-31",
     "status": "Published",
     "automatic": true,
-    "at": 1798765199264
+    "at": 1798765280709
   },
   {
     "id": 10,
@@ -159,7 +216,37 @@
     "checked": "2026-12-31",
     "status": "Published",
     "automatic": true,
-    "at": 1798765201376
+    "at": 1798765281160
+  },
+  {
+    "id": 11,
+    "iq": [
+      405,
+      810,
+      945,
+      1010,
+      1140
+    ],
+    "adh": [],
+    "starts": [
+      385,
+      741,
+      872,
+      1010,
+      1100
+    ],
+    "fr": [
+      780
+    ],
+    "frEnd": "2027-01-01",
+    "kind": "Jummah",
+    "note": "Check Friday Isha directly.",
+    "from": "2026-12-31",
+    "end": "2026-12-31",
+    "checked": "2026-12-31",
+    "status": "Published",
+    "automatic": true,
+    "at": 1798765285109
   },
   {
     "id": 12,
@@ -196,7 +283,89 @@
     "checked": "2026-12-31",
     "status": "Published",
     "automatic": true,
-    "at": 1798765203368
+    "at": 1798765282958
+  },
+  {
+    "id": 14,
+    "iq": [
+      405,
+      780,
+      930,
+      null,
+      1160
+    ],
+    "adh": [],
+    "starts": [],
+    "fr": [
+      780,
+      840
+    ],
+    "frEnd": "2027-01-01",
+    "kind": "Jummah",
+    "note": "",
+    "from": "2026-12-31",
+    "end": "2026-12-31",
+    "checked": "2026-12-31",
+    "status": "Published",
+    "automatic": true,
+    "at": 1798765297072
+  },
+  {
+    "id": 15,
+    "iq": [
+      420,
+      780,
+      930,
+      null,
+      1125
+    ],
+    "adh": [],
+    "starts": [],
+    "fr": [
+      750,
+      810
+    ],
+    "frEnd": "2027-01-01",
+    "kind": "Jummah",
+    "note": "",
+    "from": "2026-12-31",
+    "end": "2026-12-31",
+    "checked": "2026-12-31",
+    "status": "Published",
+    "automatic": true,
+    "at": 1798765287436
+  },
+  {
+    "id": 16,
+    "iq": [
+      400,
+      780,
+      945,
+      1014,
+      1170
+    ],
+    "adh": [],
+    "starts": [
+      384,
+      740,
+      908,
+      1010,
+      1096
+    ],
+    "fr": [
+      780,
+      825,
+      865
+    ],
+    "frEnd": "2027-01-01",
+    "kind": "Jummah",
+    "note": "",
+    "from": "2026-12-31",
+    "end": "2026-12-31",
+    "checked": "2026-12-31",
+    "status": "Published",
+    "automatic": true,
+    "at": 1798765298367
   },
   {
     "id": 17,
@@ -228,7 +397,7 @@
     "checked": "2026-12-31",
     "status": "Published",
     "automatic": true,
-    "at": 1798765218327
+    "at": 1798765289326
   },
   {
     "id": 18,
@@ -253,7 +422,7 @@
     "checked": "2026-12-31",
     "status": "Published",
     "automatic": true,
-    "at": 1798765221497
+    "at": 1798765294387
   },
   {
     "id": 19,
@@ -281,6 +450,6 @@
     "checked": "2026-12-31",
     "status": "Published",
     "automatic": true,
-    "at": 1798765221095
+    "at": 1798765296330
   }
 ]
