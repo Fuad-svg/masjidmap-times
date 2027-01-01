@@ -18,10 +18,11 @@ async function scan(source){
  await page.waitForTimeout(1500)
  if(host(page.url())!==host(source.url)||!page.url().startsWith('https:'))throw Error('Unexpected redirect')
  const text=await page.locator('body').innerText({timeout:4000})
- const row=parse({id:source.id},text,day)
+ const row=parse({id:source.id},text,day) || (i===7 && parse({id:source.id},await page.content(),day))
  if(!row)continue
  if([8,10].includes(source.id)){
  const next=parse({id:source.id},text,tomorrow)
+ if(source.id===10&&next?.fr?.length)row.fr=next.fr
  if(next)row.next={day:tomorrow,iq:next.iq,starts:next.starts,fr:next.fr}
  }
  results.push({...row,at:Date.now()})
