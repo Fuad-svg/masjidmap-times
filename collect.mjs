@@ -5,6 +5,33 @@ const sources=JSON.parse(readFileSync('sources.json','utf8'))
 const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Toronto'}).format(new Date())
 const tomorrow=new Date(Date.parse(day+'T12:00Z')+86400000).toISOString().slice(0,10)
 const browser=await chromium.launch()
+
+sources.push({id:9,url:'https://cig.ca/'},{id:156,url:'https://time.masumeen.org/'})
+function readTable(source,text,date){
+ const id=source.id
+ if(id!==9&&id!==156)return parse({id},text,date)
+ let t=text.replace(/<[^>]+>|&nbsp;/gi,' ').replace(/\s+/g,' ')
+ if(id===156){
+  const [y,m,d]=date.split('-').map(Number)
+  const month='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m-1]
+  if(!/MIC Brampton/i.test(t))return
+  const start=t.search(new RegExp(month+' 0?'+d+' \\((Today|Tomorrow)\\)','i'))
+  if(start<0)return
+  t=t.slice(start,start+150)
+ }else{
+  if(!/prayer timings for Greater Toronto Area/i.test(t))return
+  t=t.split(/Prayer Timings/i)[1]||''
+ }
+ function time(label,pm){
+  const match=t.match(new RegExp(label+'\\s*:?\\s*(\\d{1,2}):(\\d{2})','i'))
+  if(!match||+match[1]<1||+match[1]>12||+match[2]>59)return
+  return (+match[1]%12+(pm?12:0))*60+ +match[2]
+ }
+ const f=time('Fajr'),z=time(id===9?'Zuhrain':'Dhuhr',true),m=time(id===9?'Maghribain':'Maghrib',true)
+ if(!(f>=120&&f<520&&z>=690&&z<900&&m>=960&&m<1400))return
+ return {id,checked:date,starts:[f,z,null,m,null],iq:[null,null,null,null,null],fr:[]}
+}
+
 const results=[]
 async function scan(source){
  const context=await browser.newContext({timezoneId:'America/Toronto',locale:'en-CA',acceptDownloads:false,serviceWorkers:'block'})
@@ -18,10 +45,10 @@ async function scan(source){
  await page.waitForTimeout(1500)
  if(host(page.url())!==host(source.url)||!page.url().startsWith('https:'))throw Error('Unexpected redirect')
  const text=await page.locator('body').innerText({timeout:4000})
- const row=parse({id:source.id},text,day) || (i===7 && parse({id:source.id},await page.content(),day))
+ const row=readTable(source,text,day) || (i===7 && readTable(source,await page.content(),day))
  if(!row)continue
- if([8,10].includes(source.id)){
- const next=parse({id:source.id},text,tomorrow)
+ if([8,10,156].includes(source.id)){
+ const next=readTable(source,text,tomorrow)
  if(source.id===10&&next?.fr?.length)row.fr=next.fr
  if(next)row.next={day:tomorrow,iq:next.iq,starts:next.starts,fr:next.fr}
  }
